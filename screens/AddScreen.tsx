@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, StyleSheet, TextInput, Pressable, Alert, Animated } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList, MenuItem } from '../App';
+import { RootStackParamList, MenuItem } from '../types/navigation';
 import { Picker } from '@react-native-picker/picker';
 
 // Props type for AddScreen
@@ -35,8 +35,15 @@ const AddScreen: React.FC<Props> = ({ navigation, setMenuItems }) => {
         if (isAdding) return;
         setIsAdding(true);
 
-        // Create new menu item object
-        const newItem: MenuItem = { name, description, course: selectedCourse, price };
+        // Create new menu item object with a unique ID
+        const newItem: MenuItem = {
+            id: Date.now().toString(),
+            name,
+            course: selectedCourse,
+            price: parseFloat(price) || 0
+        };
+
+
         // Update menu items in App state
         setMenuItems(prev => [...prev, newItem]);
 
